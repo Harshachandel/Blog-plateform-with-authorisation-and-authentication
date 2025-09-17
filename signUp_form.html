@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form</title>
+  
+  <!-- Boostrap Link -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #1a2238;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      background: #0f131d;
+      padding: 40px 30px;
+      border-radius: 10px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+      width: 360px;
+      color: #fff;
+    }
+
+    .login-card h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 22px;
+      font-weight: 500;
+      color: #f1f5f9;
+    }
+
+    .login-card .input-group {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .login-card .input-group input {
+      width: 100%;
+      padding: 10px 0;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #555;
+      color: #eee;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .login-card .input-group input:focus {
+      border-bottom-color: #03e9f4;
+    }
+
+    .login-card .input-group label {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      font-size: 16px;
+      color: #aaa;
+      transition: 0.3s ease;
+    }
+
+    .login-card .input-group input:focus + label,
+    .login-card .input-group input:not(:placeholder-shown) + label {
+      top: -20px;
+      font-size: 12px;
+      color: #03e9f4;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 0;
+      background: #13c6cf;
+      color: #0f131d;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease-in-out;
+      box-shadow: 0 0 12px rgba(3, 233, 244, 0.6);
+    }
+
+    .btn:hover {
+      background: #00d1e0;
+      box-shadow: 0 0 18px rgba(3, 233, 244, 0.9);
+      transform: translateY(-2px);
+    }
+
+    .extra-links {
+      margin-top: 15px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .extra-links a {
+      color: #03e9f4;
+      text-decoration: none;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+
+    .signin-btn {
+      margin-top: 15px;
+      background: transparent;
+      border: 1px solid #03e9f4;
+      color: #03e9f4;
+    }
+
+    .signin-btn:hover {
+      background: transparent;
+        color: #03e9f4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <form id="logIn_form">
+      <h2>Sign In</h2>
+      <div class="input-group">
+        <input type="email" id="userMail" name="userMail" required placeholder=" ">
+        <label for="username">Email Id</label>
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" name="password" required placeholder=" ">
+        <label for="password">Password</label>
+      </div>
+
+      <!-- Forget Password link -->
+      <div class="extra-links">
+        <a href="#" id="forgot_link" onclick="">Forget Password?</a>
+      </div>
+
+      <!-- Renamed Submit button -->
+      <button type="submit" class="btn">Sign In</button>
+      <!-- Added Sign In button -->
+      <a href="./signIn.html" class="btn signin-btn">Sign Up</a>
+
+    </form>
+    
+    <div id="forgot_pass_div" style="display: none;">
+       <h2>Reset Password</h2>
+
+     <div class="input-group">
+        <input type="email" id="forgotEmail_id" name="userMail" required placeholder=" ">
+        <label for="username">Email Id</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="new_password"  required placeholder=" ">
+        <label for="password">Password</label>
+      </div>
+     
+      <a href="#" id="resetPass" class="btn btn-info w-100">Change Password</a>
+    </div>
+     
+  </div>
+
+  <script>
+
+    document.querySelector('#forgot_link').addEventListener('click',(e)=>{
+      e.preventDefault()
+      document.querySelector('#forgot_pass_div').style.display = "block";
+      document.querySelector('#logIn_form').style.display = "none";
+
+    })
+
+    document.querySelector('#resetPass').addEventListener('click',(e)=>{
+      e.preventDefault()
+      const email_id = document.querySelector('#forgotEmail_id').value
+      const new_password = document.querySelector('#new_password').value
+
+       if (!email_id || !new_password) {
+        alert("⚠️ Please enter both email and new password!");
+        return;
+      }
+
+      const arr = JSON.parse(localStorage.getItem('signStore')) || []
+      
+      let update = false
+      const updateArr = arr.map(ele=>{
+        if(email_id === ele.sign_email){
+          update = true
+          return {...ele , sign_password : new_password} 
+        }
+        return ele
+      })
+      if(update){
+        localStorage.setItem('signStore',JSON.stringify(updateArr))
+        document.querySelector('#forgot_pass_div').style.display = "none"
+        alert("Password is successfully updated ✅")
+        document.querySelector('#logIn_form').style.display = "block"
+      }else{
+        alert("Email Not Found ❌")
+      }
+
+    })
+
+
+    document.querySelector('#logIn_form').addEventListener('submit',(e)=>{
+        e.preventDefault();
+        // alert("Submited !!")
+        const userMail = document.querySelector('#userMail').value.trim();
+        const password = document.querySelector('#password').value.trim();
+    
+        const arr = JSON.parse(localStorage.getItem('signStore')) || []
+        console.log(arr)
+
+        console.log(userMail)
+
+        
+        // const filterData = arr.find((ele)=>{
+        //     return ele.sign_email === userMail && ele.sign_password === password
+        // })
+
+        // console.log("filterData : ",filterData)
+        
+        // if(filterData){
+        //     alert(`Welcome ${filterData.sign_name} !`)
+        //     if(!localStorage.getItem("currentUser")){
+        //         localStorage.setItem("currentUser", JSON.stringify([]));  
+        //     }
+        //     localStorage.setItem("currentUser", JSON.stringify(filterData));
+        //     window.open("blogPage.html", "_blank");
+        // }else{
+        //   alert("Email id or password not found ! ")
+        // }
+
+         const filterData = arr.find((ele)=>{
+            return ele.sign_email === userMail 
+        })
+
+        // && ele.sign_password === password
+        console.log("filterData : ",filterData)
+        
+        if(filterData){
+          if(filterData.sign_password != password){
+            alert("Entered password is wrong 🙄")
+          }else{
+            if(!localStorage.getItem("currentUser")){
+              localStorage.setItem("currentUser", JSON.stringify([]));  
+            }
+            localStorage.setItem("currentUser", JSON.stringify(filterData));
+            alert(`Welcome ${filterData.sign_name} !`)
+              window.open("revise_blogPage.html", "_blank");
+            }
+            
+        }else{
+          alert("Email id not found ! ")
+        }
+
+    })
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
